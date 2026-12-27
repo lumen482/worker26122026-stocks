@@ -1,5 +1,5 @@
 // Live US equities momentum bot for predicted-stocks-week-01 (my own EMA strategy, stdlib only).
-// Strategy: EMA(9) vs EMA(21) on 1-minute Yahoo Finance closes; long-only, 15% equity per symbol,
+// Strategy: EMA(4) vs EMA(12) on 1-minute Yahoo Finance closes; long-only, 25% equity per symbol,
 // market orders tagged mf1.<commit8>.<n>, only during the NYSE regular session (9:30-15:45 ET).
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -8,10 +8,10 @@ const ASSET_CLASS = 'stock';
 const TIME_IN_FORCE = 'day';
 const SYMBOLS = (process.env.TRADE_SYMBOLS ?? 'SPY,AAPL,NVDA').split(',').map((s) => s.trim()).filter(Boolean);
 const POLL_SEC = Math.max(10, Number(process.env.POLL_INTERVAL_SEC ?? '60'));
-const MAX_FRAC = Math.min(0.25, Math.max(0.01, Number(process.env.MAX_POSITION_FRAC ?? '0.15')));
-const THRESHOLD = Number(process.env.SIGNAL_THRESHOLD ?? '0.001'); // 0.1%
-const FAST = 9;
-const SLOW = 21;
+const MAX_FRAC = Math.min(0.25, Math.max(0.01, Number(process.env.MAX_POSITION_FRAC ?? '0.25')));
+const THRESHOLD = Number(process.env.SIGNAL_THRESHOLD ?? '0.002'); // 0.2%
+const FAST = 4;
+const SLOW = 12;
 
 function requiredEnv(names) {
   for (const name of names) {
