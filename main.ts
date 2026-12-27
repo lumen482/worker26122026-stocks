@@ -3,7 +3,7 @@
 // Live trading runs on the entrant's own machine using node/bot.mjs (EMA momentum);
 // this sandbox runs offline with no network and env_secrets: false.
 
-import { copyFileSync, mkdirSync, existsSync } from 'node:fs';
+import { copyFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
@@ -15,5 +15,6 @@ if (!existsSync(source)) {
   console.error(`PREDICTED.json not found at ${source}`);
   process.exit(1);
 }
+const bound = JSON.parse(readFileSync(source, 'utf8'));
 copyFileSync(source, join(OUTPUT_DIR, 'PREDICTED.json'));
-console.log('PREDICTED.json copied to /output/PREDICTED.json');
+console.log(`PREDICTED.json copied to /output/PREDICTED.json (agent ${bound.handle}, bind order ${bound.order?.id ?? 'n/a'})`);
